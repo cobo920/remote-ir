@@ -8,7 +8,7 @@
 
 完全に記録できた信号には、8バイトと19バイトの二つの区間がある。各区間に開始と終端があり、各バイトは下位ビットから並ぶ。発光とその後の休止を1組と数えると、全体は `(1 + 8 × 8 + 1) + (1 + 19 × 8 + 1) = 220` 組になる。生成結果を調べるときは、組数に加えて2個目の開始位置が先頭から数えて67組目にあるかを確認できる。
 
-プロファイルは発光後の休止の長短で 0 と 1 を表す。搬送波の設定値は **36,700 Hz**。受信時の設定、公開実装との照合、同じ値での送信試験を根拠に採用した。純正リモコンの発光周波数そのものは独立に測定していない。
+プロファイルは発光後の休止の長短で 0 と 1 を表す。搬送波の設定値は **36,700 Hz**。開発時に公開実装を参考に選び、受信と従来の送信試験に使った値を維持している。[出典と数値の比較](../SOURCES.md) に示すとおり、発光・休止時間は公開時に再計算した。純正リモコンの発光周波数そのものは独立に測定していない。
 
 ## 設定を変えると、どのビットが動くか
 
@@ -59,6 +59,6 @@
 
 ## 比較に使った資料
 
-- [Panasonic CS-EX221C 取扱説明書](https://panasonic.jp/manualdl/p-db/cs/cs_221cex_01.pdf) はボタンの働きと設定の組み合わせを調べるために参照した。上のバイト位置は純正リモコンの信号を比較した結果で、メーカーの公表仕様を示すものではない。
+- [Panasonic CS-EX221C のサポートページ](https://panasonic.jp/aircon/products/CS-EX221C/support.html) にある取扱説明書 はボタンの働きと設定の組み合わせを調べるために参照した。上のバイト位置は既存の解析を参考に、手元の記録と突き合わせた解釈である。メーカーの公表仕様を示すものではない。
 - [IRremoteESP8266 の Panasonic 定義](https://github.com/crankyoldgit/IRremoteESP8266/blob/1e2f0f3ef0a93cbf2a8ddb2e95130f8f4c584b3f/src/ir_Panasonic.h) と [送信・検査処理](https://github.com/crankyoldgit/IRremoteESP8266/blob/1e2f0f3ef0a93cbf2a8ddb2e95130f8f4c584b3f/src/ir_Panasonic.cpp) は区間構成、タイミング、チェックサムの比較に使った。今回の先頭8バイトの和は下位8ビットが `0x0C` なので、初期値 `0xF4` を加える方式ではその分が相殺される。第二区間だけを足す本プロファイルも、観測したフレームで同じ結果を得る。
-- [AnalysIR による Panasonic の解析例](https://www.analysir.com/blog/2014/12/27/reverse-engineering-panasonic-ac-infrared-protocol/) は別の測定例として参照した。機種や測定条件が異なる値をこのリモコンの測定値には含めていない。
+- [AnalysIR による Panasonic の解析例](https://www.analysir.com/blog/2014/12/27/reverse-engineering-panasonic-ac-infrared-protocol/) は当時の参考資料。今回の再確認では本文を取得できず、この例の値は計算に使用していない。

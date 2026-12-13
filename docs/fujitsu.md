@@ -6,7 +6,7 @@
 
 ## 長さで見分ける三つの形式
 
-どの形式でも、冒頭の5バイトは共通だった。各バイトは下位ビットから送られ、発光後の休止時間で 0 と 1 を区別する。発光と休止を1組と数えると、開始と終端を含めた組数は `バイト数 × 8 + 2` になる。**38,000 Hz** は受信機と送信プロファイルに設定した値で、リモコンの搬送波を直接測定した値ではない。
+どの形式でも、冒頭の5バイトは共通だった。各バイトは下位ビットから送られ、発光後の休止時間で 0 と 1 を区別する。発光と休止を1組と数えると、開始と終端を含めた組数は `バイト数 × 8 + 2` になる。**38,000 Hz** は公開実装と受信時の設定を参考に使ってきた値で、公開版でも同じ値を指定する。純正リモコンの搬送波は直接測定していない。[出典と数値の比較](../SOURCES.md) には、公開時に再計算した発光・休止時間も記載した。
 
 | 形式 | 長さ | 組数 | 使われた操作 | 見分け方 |
 |---|---:|---:|---|---|
@@ -82,6 +82,6 @@
 
 ## 比較に使った資料
 
-- メーカーの [AS-C221LHK-W 仕様書](https://www.fujitsu-general.com/jp/support/downloads/data/aircon/spec/spec-2021-as-c221lhk-w-01.pdf) と [取扱説明書](https://www.fujitsu-general.com/jp/support/downloads/data/aircon/manual/ope-21-9319220635-01-chk-22-28-40.pdf) は、対象機種と操作の意味を確認するために参照した。信号の構造と差分はこのリモコンで観測した結果である。
+- [ゼネラル](https://www.generalww.com/jp/) の AS-C221LHK-W 仕様書と取扱説明書（資料番号 9319220635-01）は、機種と操作の意味を確認するために参照した。信号の説明は手元で観測した差分と、そこから推定した規則を含む。メーカーの公表仕様ではない。
 - [IRremoteESP8266 の Fujitsu 定義](https://github.com/crankyoldgit/IRremoteESP8266/blob/1e2f0f3ef0a93cbf2a8ddb2e95130f8f4c584b3f/src/ir_Fujitsu.h) は、タイマーの11ビットの配置と周辺のフラグを照合するために参照した。上の59分と209分の例は AR-RFL2J の記録から計算した。
-- [SmartIR の別機種 AR-RFL7J のデータ](https://github.com/smartHomeHub/SmartIR/blob/3dca407e3c475b57c02c08b97ae521a4ef0bbf43/codes/climate/1290.json) はフレーム形式の比較に用いた。機種間の互換性は未確認。
+- [SmartIR の別機種 AR-RFL7J のデータ](https://github.com/smartHomeHub/SmartIR/blob/3dca407e3c475b57c02c08b97ae521a4ef0bbf43/codes/climate/1290.json) はフレーム形式の比較に用いた。停止信号は手元で復号した7バイトと一致した。機種間の互換性は未確認。
