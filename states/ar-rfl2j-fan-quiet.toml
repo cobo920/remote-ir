@@ -1,0 +1,7 @@
+mode = "fan"
+temperature = "24"
+fan = "quiet"
+swing = "off"
+internal_clean_auto = false
+current_cut = false
+voice_notification = true

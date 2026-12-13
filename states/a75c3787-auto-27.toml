@@ -1,0 +1,10 @@
+power = "on"
+mode = "auto"
+temperature = 27
+fan = "auto"
+swing_vertical = "swing"
+swing_horizontal = "swing"
+nanoe = true
+econavi = true
+ventilation = false
+powerful = false

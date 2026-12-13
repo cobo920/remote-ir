@@ -1,0 +1,10 @@
+power = "on"
+mode = "cool"
+temperature = 26
+fan = "quiet"
+swing_vertical = "high"
+swing_horizontal = "left"
+nanoe = true
+econavi = true
+ventilation = false
+powerful = false

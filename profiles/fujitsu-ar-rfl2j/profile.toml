@@ -1,0 +1,850 @@
+schema_version = 1
+profile_id = "fujitsu.ar-rfl2j"
+
+[metadata]
+manufacturer = "Fujitsu General"
+model = "AR-RFL2J"
+device_class = "air-conditioner"
+display_name = "Fujitsu General AR-RFL2J"
+
+[parameters.mode]
+type = "enum"
+values = ["auto", "cool", "heat", "dry", "dry-gentle", "fan"]
+required = true
+
+[parameters.temperature]
+type = "enum"
+values = [
+  "16", "16.5", "17", "17.5", "18", "18.5", "19", "19.5",
+  "20", "20.5", "21", "21.5", "22", "22.5", "23", "23.5",
+  "24", "24.5", "25", "25.5", "26", "26.5", "27", "27.5",
+  "28", "28.5", "29", "29.5", "30",
+]
+required = true
+
+[parameters.fan]
+type = "enum"
+values = ["auto", "quiet", "manual-2", "manual-3", "manual-4"]
+required = true
+
+[parameters.swing]
+type = "enum"
+values = ["off", "vertical", "horizontal", "both"]
+required = true
+
+[parameters.internal_clean_auto]
+type = "boolean"
+required = true
+
+[parameters.current_cut]
+type = "boolean"
+required = true
+
+[parameters.voice_notification]
+type = "boolean"
+required = true
+
+[parameters.daily_comfort]
+type = "boolean"
+
+[parameters.sleep_duration]
+type = "enum"
+values = ["30m", "1h", "2h", "3h", "5h", "7h", "9h"]
+
+[parameters.start_operation]
+type = "boolean"
+
+[parameters.clock_timer_kind]
+type = "enum"
+values = ["off", "on", "program"]
+
+[parameters.off_timer_minutes]
+type = "integer"
+minimum = 0
+maximum = 1439
+unit = "minutes"
+
+[parameters.on_timer_minutes]
+type = "integer"
+minimum = 0
+maximum = 1439
+unit = "minutes"
+
+[[operations]]
+id = "set-state"
+kind = "state-update"
+message = "current-state"
+
+[[operations]]
+id = "set-settings"
+kind = "state-update"
+message = "settings-state"
+
+[[operations]]
+id = "set-daily-comfort"
+kind = "state-update"
+message = "daily-comfort-state"
+
+[[operations]]
+id = "set-sleep-timer"
+kind = "state-update"
+message = "sleep-timer-state"
+
+[[operations]]
+id = "set-clock-timer"
+kind = "state-update"
+message = "clock-timer-state"
+
+[[operations]]
+id = "cancel-timer"
+kind = "state-update"
+message = "settings-state"
+
+[[operations]]
+id = "stop"
+kind = "command"
+message = "stop"
+
+[[operations]]
+id = "vertical-step"
+kind = "command"
+message = "vertical-step"
+
+[[operations]]
+id = "horizontal-step"
+kind = "command"
+message = "horizontal-step"
+
+[[operations]]
+id = "powerful-toggle"
+kind = "command"
+message = "powerful-toggle"
+
+[[operations]]
+id = "internal-clean-start"
+kind = "command"
+message = "internal-clean-start"
+
+[[operations]]
+id = "energy-saving-fan-on"
+kind = "command"
+message = "energy-saving-fan-on"
+
+[[operations]]
+id = "energy-saving-fan-off"
+kind = "command"
+message = "energy-saving-fan-off"
+
+[[operations]]
+id = "outdoor-quiet-low"
+kind = "command"
+message = "outdoor-quiet-low"
+
+[[operations]]
+id = "outdoor-quiet-standard"
+kind = "command"
+message = "outdoor-quiet-standard"
+
+[[operations]]
+id = "query-room-outdoor-temperature"
+kind = "command"
+message = "query-room-outdoor-temperature"
+
+[[operations]]
+id = "query-notification-status"
+kind = "command"
+message = "query-notification-status"
+
+[[operations]]
+id = "voice-volume-1"
+kind = "command"
+message = "voice-volume-1"
+
+[[operations]]
+id = "voice-volume-2"
+kind = "command"
+message = "voice-volume-2"
+
+[[operations]]
+id = "voice-volume-3"
+kind = "command"
+message = "voice-volume-3"
+
+[[operations]]
+id = "voice-volume-4"
+kind = "command"
+message = "voice-volume-4"
+
+[[operations]]
+id = "voice-volume-5"
+kind = "command"
+message = "voice-volume-5"
+
+[[operations]]
+id = "voice-volume-6"
+kind = "command"
+message = "voice-volume-6"
+
+[[operations]]
+id = "voice-volume-7"
+kind = "command"
+message = "voice-volume-7"
+
+[[operations]]
+id = "install-position-left"
+kind = "command"
+message = "install-position-left"
+
+[[operations]]
+id = "install-position-center"
+kind = "command"
+message = "install-position-center"
+
+[[operations]]
+id = "install-position-right"
+kind = "command"
+message = "install-position-right"
+
+[[messages]]
+id = "current-state"
+encoding = "fujitsu-rfl-full"
+
+[messages.source]
+kind = "state-frame"
+model = "ar-rfl2j-state"
+
+[[messages]]
+id = "settings-state"
+encoding = "fujitsu-rfl-full"
+
+[messages.source]
+kind = "state-frame"
+model = "ar-rfl2j-settings"
+
+[[messages]]
+id = "daily-comfort-state"
+encoding = "fujitsu-rfl-full"
+
+[messages.source]
+kind = "state-frame"
+model = "ar-rfl2j-daily-comfort"
+
+[[messages]]
+id = "sleep-timer-state"
+encoding = "fujitsu-rfl-full"
+
+[messages.source]
+kind = "state-frame"
+model = "ar-rfl2j-sleep-timer"
+
+[[messages]]
+id = "clock-timer-state"
+encoding = "fujitsu-rfl-full"
+
+[messages.source]
+kind = "state-frame"
+model = "ar-rfl2j-clock-timer"
+
+[[messages]]
+id = "stop"
+encoding = "fujitsu-rfl-short"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0x02, 0xfd]
+
+[[messages]]
+id = "vertical-step"
+encoding = "fujitsu-rfl-short"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0x6c, 0x93]
+
+[[messages]]
+id = "horizontal-step"
+encoding = "fujitsu-rfl-short"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0x79, 0x86]
+
+[[messages]]
+id = "powerful-toggle"
+encoding = "fujitsu-rfl-short"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0x39, 0xc6]
+
+[[messages]]
+id = "energy-saving-fan-on"
+encoding = "fujitsu-rfl-short"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0x50, 0xaf]
+
+[[messages]]
+id = "energy-saving-fan-off"
+encoding = "fujitsu-rfl-short"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0x51, 0xae]
+
+[[messages]]
+id = "query-room-outdoor-temperature"
+encoding = "fujitsu-rfl-short"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0x3d, 0xc2]
+
+[[messages]]
+id = "internal-clean-start"
+encoding = "fujitsu-rfl-special"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0xfe, 0x09, 0xc1, 0x60, 0x01, 0x00, 0x00, 0xfe, 0x9f, 0x00, 0x41]
+
+[[messages]]
+id = "outdoor-quiet-low"
+encoding = "fujitsu-rfl-special"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0xfe, 0x09, 0xc1, 0x40, 0x01, 0x00, 0x00, 0xfe, 0xbf, 0x00, 0x41]
+
+[[messages]]
+id = "outdoor-quiet-standard"
+encoding = "fujitsu-rfl-special"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0xfe, 0x09, 0xc1, 0x40, 0x00, 0x00, 0x00, 0xff, 0xbf, 0x00, 0x41]
+
+[[messages]]
+id = "query-notification-status"
+encoding = "fujitsu-rfl-special"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0xfe, 0x09, 0xc1, 0x14, 0x01, 0x00, 0x00, 0xfe, 0xeb, 0x00, 0x41]
+
+[[messages]]
+id = "voice-volume-1"
+encoding = "fujitsu-rfl-special"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0xfe, 0x09, 0xc1, 0x11, 0x01, 0x00, 0x00, 0xfe, 0xee, 0x00, 0x41]
+
+[[messages]]
+id = "voice-volume-2"
+encoding = "fujitsu-rfl-special"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0xfe, 0x09, 0xc1, 0x11, 0x02, 0x00, 0x00, 0xfd, 0xee, 0x00, 0x41]
+
+[[messages]]
+id = "voice-volume-3"
+encoding = "fujitsu-rfl-special"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0xfe, 0x09, 0xc1, 0x11, 0x03, 0x00, 0x00, 0xfc, 0xee, 0x00, 0x41]
+
+[[messages]]
+id = "voice-volume-4"
+encoding = "fujitsu-rfl-special"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0xfe, 0x09, 0xc1, 0x11, 0x04, 0x00, 0x00, 0xfb, 0xee, 0x00, 0x41]
+
+[[messages]]
+id = "voice-volume-5"
+encoding = "fujitsu-rfl-special"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0xfe, 0x09, 0xc1, 0x11, 0x05, 0x00, 0x00, 0xfa, 0xee, 0x00, 0x41]
+
+[[messages]]
+id = "voice-volume-6"
+encoding = "fujitsu-rfl-special"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0xfe, 0x09, 0xc1, 0x11, 0x06, 0x00, 0x00, 0xf9, 0xee, 0x00, 0x41]
+
+[[messages]]
+id = "voice-volume-7"
+encoding = "fujitsu-rfl-special"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0xfe, 0x09, 0xc1, 0x11, 0x07, 0x00, 0x00, 0xf8, 0xee, 0x00, 0x41]
+
+[[messages]]
+id = "install-position-left"
+encoding = "fujitsu-rfl-special"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0xfe, 0x09, 0xc1, 0x01, 0x03, 0x00, 0x00, 0xfc, 0xfe, 0x00, 0x41]
+
+[[messages]]
+id = "install-position-center"
+encoding = "fujitsu-rfl-special"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0xfe, 0x09, 0xc1, 0x01, 0x02, 0x00, 0x00, 0xfd, 0xfe, 0x00, 0x41]
+
+[[messages]]
+id = "install-position-right"
+encoding = "fujitsu-rfl-special"
+
+[messages.source]
+kind = "encoded-data"
+data = [0x14, 0x63, 0x00, 0x10, 0x10, 0xfe, 0x09, 0xc1, 0x01, 0x01, 0x00, 0x00, 0xfe, 0xfe, 0x00, 0x41]
+
+[[encodings]]
+id = "fujitsu-rfl-full"
+kind = "pulse-distance"
+frequency_hz = 38000
+bit_order = "lsb-first"
+header = [3342, 1605]
+zero = [447, 421]
+one = [447, 1237]
+footer_mark_us = 447
+
+[[encodings.sections]]
+offset = 0
+length = 18
+trailing_space_us = 202447
+
+[[encodings]]
+id = "fujitsu-rfl-short"
+kind = "pulse-distance"
+frequency_hz = 38000
+bit_order = "lsb-first"
+header = [3342, 1605]
+zero = [447, 421]
+one = [447, 1237]
+footer_mark_us = 447
+
+[[encodings.sections]]
+offset = 0
+length = 7
+trailing_space_us = 202447
+
+[[encodings]]
+id = "fujitsu-rfl-special"
+kind = "pulse-distance"
+frequency_hz = 38000
+bit_order = "lsb-first"
+header = [3342, 1605]
+zero = [447, 421]
+one = [447, 1237]
+footer_mark_us = 447
+
+[[encodings.sections]]
+offset = 0
+length = 16
+trailing_space_us = 202447
+
+[[state_models]]
+id = "ar-rfl2j-state"
+byte_length = 18
+template_selector = "mode"
+
+[state_models.templates]
+auto = "templates/auto.hex"
+cool = "templates/cool.hex"
+heat = "templates/heat.hex"
+dry = "templates/dry.hex"
+dry-gentle = "templates/dry-gentle.hex"
+fan = "templates/fan.hex"
+
+[[state_models.fields]]
+parameter = "temperature"
+byte = 8
+mask = 0xfc
+shift = 2
+values = { "16" = 16, "16.5" = 17, "17" = 18, "17.5" = 19, "18" = 20, "18.5" = 21, "19" = 22, "19.5" = 23, "20" = 24, "20.5" = 25, "21" = 26, "21.5" = 27, "22" = 28, "22.5" = 29, "23" = 30, "23.5" = 31, "24" = 32, "24.5" = 33, "25" = 34, "25.5" = 35, "26" = 36, "26.5" = 37, "27" = 38, "27.5" = 39, "28" = 40, "28.5" = 41, "29" = 42, "29.5" = 43, "30" = 44 }
+
+[[state_models.fields]]
+parameter = "fan"
+byte = 10
+mask = 0x0f
+values = { auto = 0, quiet = 1, manual-2 = 2, manual-3 = 4, manual-4 = 8 }
+
+[[state_models.fields]]
+parameter = "swing"
+byte = 10
+mask = 0x30
+shift = 4
+values = { off = 0, vertical = 1, horizontal = 2, both = 3 }
+
+[[state_models.fields]]
+parameter = "current_cut"
+byte = 15
+mask = 0x01
+values = { false = 0, true = 1 }
+
+[[state_models.fields]]
+parameter = "internal_clean_auto"
+byte = 16
+mask = 0x01
+values = { false = 0, true = 1 }
+
+[[state_models.fields]]
+parameter = "voice_notification"
+byte = 16
+mask = 0x02
+shift = 1
+values = { false = 0, true = 1 }
+
+[[state_models.checksums]]
+kind = "twos-complement-sum8"
+start = 7
+end_exclusive = 17
+output = 17
+
+[[state_models]]
+id = "ar-rfl2j-settings"
+byte_length = 18
+template_selector = "mode"
+
+[state_models.templates]
+auto = "templates/settings-auto.hex"
+cool = "templates/settings-cool.hex"
+heat = "templates/settings-heat.hex"
+dry = "templates/settings-dry.hex"
+dry-gentle = "templates/settings-dry-gentle.hex"
+fan = "templates/settings-fan.hex"
+
+[[state_models.fields]]
+parameter = "temperature"
+byte = 8
+mask = 0xfc
+shift = 2
+values = { "16" = 16, "16.5" = 17, "17" = 18, "17.5" = 19, "18" = 20, "18.5" = 21, "19" = 22, "19.5" = 23, "20" = 24, "20.5" = 25, "21" = 26, "21.5" = 27, "22" = 28, "22.5" = 29, "23" = 30, "23.5" = 31, "24" = 32, "24.5" = 33, "25" = 34, "25.5" = 35, "26" = 36, "26.5" = 37, "27" = 38, "27.5" = 39, "28" = 40, "28.5" = 41, "29" = 42, "29.5" = 43, "30" = 44 }
+
+[[state_models.fields]]
+parameter = "fan"
+byte = 10
+mask = 0x0f
+values = { auto = 0, quiet = 1, manual-2 = 2, manual-3 = 4, manual-4 = 8 }
+
+[[state_models.fields]]
+parameter = "swing"
+byte = 10
+mask = 0x30
+shift = 4
+values = { off = 0, vertical = 1, horizontal = 2, both = 3 }
+
+[[state_models.fields]]
+parameter = "current_cut"
+byte = 15
+mask = 0x01
+values = { false = 0, true = 1 }
+
+[[state_models.fields]]
+parameter = "internal_clean_auto"
+byte = 16
+mask = 0x01
+values = { false = 0, true = 1 }
+
+[[state_models.fields]]
+parameter = "voice_notification"
+byte = 16
+mask = 0x02
+shift = 1
+values = { false = 0, true = 1 }
+
+[[state_models.checksums]]
+kind = "twos-complement-sum8"
+start = 7
+end_exclusive = 17
+output = 17
+
+[[state_models]]
+id = "ar-rfl2j-daily-comfort"
+byte_length = 18
+template_selector = "mode"
+
+[state_models.templates]
+auto = "templates/settings-auto.hex"
+cool = "templates/settings-cool.hex"
+heat = "templates/settings-heat.hex"
+dry = "templates/settings-dry.hex"
+dry-gentle = "templates/settings-dry-gentle.hex"
+fan = "templates/settings-fan.hex"
+
+[[state_models.fields]]
+parameter = "temperature"
+byte = 8
+mask = 0xfc
+shift = 2
+values = { "16" = 16, "16.5" = 17, "17" = 18, "17.5" = 19, "18" = 20, "18.5" = 21, "19" = 22, "19.5" = 23, "20" = 24, "20.5" = 25, "21" = 26, "21.5" = 27, "22" = 28, "22.5" = 29, "23" = 30, "23.5" = 31, "24" = 32, "24.5" = 33, "25" = 34, "25.5" = 35, "26" = 36, "26.5" = 37, "27" = 38, "27.5" = 39, "28" = 40, "28.5" = 41, "29" = 42, "29.5" = 43, "30" = 44 }
+
+[[state_models.fields]]
+parameter = "fan"
+byte = 10
+mask = 0x0f
+values = { auto = 0, quiet = 1, manual-2 = 2, manual-3 = 4, manual-4 = 8 }
+
+[[state_models.fields]]
+parameter = "swing"
+byte = 10
+mask = 0x30
+shift = 4
+values = { off = 0, vertical = 1, horizontal = 2, both = 3 }
+
+[[state_models.fields]]
+parameter = "daily_comfort"
+byte = 10
+mask = 0x40
+shift = 6
+values = { false = 0, true = 1 }
+
+[[state_models.fields]]
+parameter = "current_cut"
+byte = 15
+mask = 0x01
+values = { false = 0, true = 1 }
+
+[[state_models.fields]]
+parameter = "internal_clean_auto"
+byte = 16
+mask = 0x01
+values = { false = 0, true = 1 }
+
+[[state_models.fields]]
+parameter = "voice_notification"
+byte = 16
+mask = 0x02
+shift = 1
+values = { false = 0, true = 1 }
+
+[[state_models.fields]]
+parameter = "daily_comfort"
+byte = 16
+mask = 0x30
+shift = 4
+values = { false = 0, true = 3 }
+
+[[state_models.checksums]]
+kind = "twos-complement-sum8"
+start = 7
+end_exclusive = 17
+output = 17
+
+[[state_models]]
+id = "ar-rfl2j-sleep-timer"
+byte_length = 18
+template_selector = "mode"
+
+[state_models.templates]
+auto = "templates/settings-auto.hex"
+cool = "templates/settings-cool.hex"
+heat = "templates/settings-heat.hex"
+dry = "templates/settings-dry.hex"
+dry-gentle = "templates/settings-dry-gentle.hex"
+fan = "templates/settings-fan.hex"
+
+[[state_models.fields]]
+parameter = "temperature"
+byte = 8
+mask = 0xfc
+shift = 2
+values = { "16" = 16, "16.5" = 17, "17" = 18, "17.5" = 19, "18" = 20, "18.5" = 21, "19" = 22, "19.5" = 23, "20" = 24, "20.5" = 25, "21" = 26, "21.5" = 27, "22" = 28, "22.5" = 29, "23" = 30, "23.5" = 31, "24" = 32, "24.5" = 33, "25" = 34, "25.5" = 35, "26" = 36, "26.5" = 37, "27" = 38, "27.5" = 39, "28" = 40, "28.5" = 41, "29" = 42, "29.5" = 43, "30" = 44 }
+
+[[state_models.fields]]
+parameter = "start_operation"
+byte = 8
+mask = 0x01
+values = { false = 0, true = 1 }
+
+[[state_models.fields]]
+parameter = "sleep_duration"
+byte = 9
+mask = 0x70
+shift = 4
+values = { "30m" = 1, "1h" = 1, "2h" = 1, "3h" = 1, "5h" = 1, "7h" = 1, "9h" = 1 }
+
+[[state_models.fields]]
+parameter = "fan"
+byte = 10
+mask = 0x0f
+values = { auto = 0, quiet = 1, manual-2 = 2, manual-3 = 4, manual-4 = 8 }
+
+[[state_models.fields]]
+parameter = "swing"
+byte = 10
+mask = 0x30
+shift = 4
+values = { off = 0, vertical = 1, horizontal = 2, both = 3 }
+
+[[state_models.fields]]
+parameter = "sleep_duration"
+byte = 11
+mask = 0xff
+values = { "30m" = 0x1e, "1h" = 0x3c, "2h" = 0x78, "3h" = 0xb4, "5h" = 0x2c, "7h" = 0xa4, "9h" = 0x1c }
+
+[[state_models.fields]]
+parameter = "sleep_duration"
+byte = 12
+mask = 0x07
+values = { "30m" = 0, "1h" = 0, "2h" = 0, "3h" = 0, "5h" = 1, "7h" = 1, "9h" = 2 }
+
+[[state_models.fields]]
+parameter = "sleep_duration"
+byte = 12
+mask = 0x08
+shift = 3
+values = { "30m" = 1, "1h" = 1, "2h" = 1, "3h" = 1, "5h" = 1, "7h" = 1, "9h" = 1 }
+
+[[state_models.fields]]
+parameter = "current_cut"
+byte = 15
+mask = 0x01
+values = { false = 0, true = 1 }
+
+[[state_models.fields]]
+parameter = "sleep_duration"
+byte = 15
+mask = 0x80
+shift = 7
+values = { "30m" = 1, "1h" = 1, "2h" = 1, "3h" = 1, "5h" = 1, "7h" = 1, "9h" = 1 }
+
+[[state_models.fields]]
+parameter = "internal_clean_auto"
+byte = 16
+mask = 0x01
+values = { false = 0, true = 1 }
+
+[[state_models.fields]]
+parameter = "voice_notification"
+byte = 16
+mask = 0x02
+shift = 1
+values = { false = 0, true = 1 }
+
+[[state_models.checksums]]
+kind = "twos-complement-sum8"
+start = 7
+end_exclusive = 17
+output = 17
+
+[[state_models]]
+id = "ar-rfl2j-clock-timer"
+byte_length = 18
+template_selector = "mode"
+
+[state_models.templates]
+auto = "templates/settings-auto.hex"
+cool = "templates/settings-cool.hex"
+heat = "templates/settings-heat.hex"
+dry = "templates/settings-dry.hex"
+dry-gentle = "templates/settings-dry-gentle.hex"
+fan = "templates/settings-fan.hex"
+
+[[state_models.fields]]
+parameter = "temperature"
+byte = 8
+mask = 0xfc
+shift = 2
+values = { "16" = 16, "16.5" = 17, "17" = 18, "17.5" = 19, "18" = 20, "18.5" = 21, "19" = 22, "19.5" = 23, "20" = 24, "20.5" = 25, "21" = 26, "21.5" = 27, "22" = 28, "22.5" = 29, "23" = 30, "23.5" = 31, "24" = 32, "24.5" = 33, "25" = 34, "25.5" = 35, "26" = 36, "26.5" = 37, "27" = 38, "27.5" = 39, "28" = 40, "28.5" = 41, "29" = 42, "29.5" = 43, "30" = 44 }
+
+[[state_models.fields]]
+parameter = "clock_timer_kind"
+byte = 9
+mask = 0x70
+shift = 4
+values = { off = 2, on = 3, program = 4 }
+
+[[state_models.fields]]
+parameter = "fan"
+byte = 10
+mask = 0x0f
+values = { auto = 0, quiet = 1, manual-2 = 2, manual-3 = 4, manual-4 = 8 }
+
+[[state_models.fields]]
+parameter = "swing"
+byte = 10
+mask = 0x30
+shift = 4
+values = { off = 0, vertical = 1, horizontal = 2, both = 3 }
+
+[[state_models.fields]]
+parameter = "off_timer_minutes"
+byte = 11
+mask = 0xff
+transform = "unsigned-bit-slice"
+
+[[state_models.fields]]
+parameter = "off_timer_minutes"
+byte = 12
+mask = 0x07
+input_shift = 8
+transform = "unsigned-bit-slice"
+
+[[state_models.fields]]
+parameter = "clock_timer_kind"
+byte = 12
+mask = 0x08
+shift = 3
+values = { off = 1, on = 0, program = 1 }
+
+[[state_models.fields]]
+parameter = "on_timer_minutes"
+byte = 12
+mask = 0xf0
+shift = 4
+transform = "unsigned-bit-slice"
+
+[[state_models.fields]]
+parameter = "on_timer_minutes"
+byte = 13
+mask = 0x7f
+input_shift = 4
+transform = "unsigned-bit-slice"
+
+[[state_models.fields]]
+parameter = "clock_timer_kind"
+byte = 13
+mask = 0x80
+shift = 7
+values = { off = 0, on = 1, program = 0 }
+
+[[state_models.fields]]
+parameter = "current_cut"
+byte = 15
+mask = 0x01
+values = { false = 0, true = 1 }
+
+[[state_models.fields]]
+parameter = "internal_clean_auto"
+byte = 16
+mask = 0x01
+values = { false = 0, true = 1 }
+
+[[state_models.fields]]
+parameter = "voice_notification"
+byte = 16
+mask = 0x02
+shift = 1
+values = { false = 0, true = 1 }
+
+[[state_models.checksums]]
+kind = "twos-complement-sum8"
+start = 7
+end_exclusive = 17
+output = 17

@@ -1,0 +1,10 @@
+mode = "auto"
+temperature = "24"
+fan = "auto"
+swing = "off"
+internal_clean_auto = false
+current_cut = false
+voice_notification = true
+clock_timer_kind = "program"
+off_timer_minutes = 59
+on_timer_minutes = 209

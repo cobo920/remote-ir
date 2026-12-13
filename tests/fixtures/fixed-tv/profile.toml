@@ -1,0 +1,23 @@
+schema_version = 1
+profile_id = "test.fixed-tv"
+
+[metadata]
+manufacturer = "Test"
+model = "Fixed TV"
+device_class = "television"
+display_name = "Synthetic fixed-timing test fixture"
+
+[parameters]
+
+[[operations]]
+id = "volume-up"
+kind = "command"
+message = "volume-up"
+
+[[messages]]
+id = "volume-up"
+
+[messages.source]
+kind = "fixed-timings"
+# Three synthetic pairs for testing the loader, unrelated to any device.
+path = "signals/volume-up.json"

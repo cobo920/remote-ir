@@ -1,0 +1,9 @@
+/target/
+
+# Local profiles, captures and rendered output
+/local/
+/captures/
+/*.json
+*.ir
+.env
+.env.*

@@ -1,0 +1,7 @@
+mode = "cool"
+temperature = "28"
+fan = "auto"
+swing = "off"
+internal_clean_auto = false
+current_cut = true
+voice_notification = true

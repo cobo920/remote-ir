@@ -1,0 +1,196 @@
+schema_version = 1
+profile_id = "panasonic.a75c3787"
+
+[metadata]
+manufacturer = "Panasonic"
+model = "A75C3787"
+device_class = "air-conditioner"
+display_name = "Panasonic A75C3787"
+
+[parameters.power]
+type = "enum"
+values = ["on", "off"]
+required = true
+
+[parameters.mode]
+type = "enum"
+values = ["auto", "cool", "heat", "dry", "dry-weak"]
+required = true
+
+[parameters.temperature]
+type = "integer"
+minimum = 16
+maximum = 30
+unit = "celsius"
+required = true
+
+[parameters.fan]
+type = "enum"
+values = ["auto", "quiet", "manual-1", "manual-2", "manual-3", "manual-4"]
+required = true
+
+[parameters.swing_vertical]
+type = "enum"
+values = ["highest", "high", "lowest", "swing"]
+required = true
+
+[parameters.swing_horizontal]
+type = "enum"
+values = ["leftmost", "left", "swing"]
+required = true
+
+[parameters.nanoe]
+type = "boolean"
+required = true
+
+[parameters.econavi]
+type = "boolean"
+required = true
+
+[parameters.ventilation]
+type = "boolean"
+required = true
+
+[parameters.powerful]
+type = "boolean"
+required = true
+
+[[operations]]
+id = "set-state"
+kind = "state-update"
+message = "current-state"
+
+[[messages]]
+id = "current-state"
+encoding = "panasonic-ac"
+
+[messages.source]
+kind = "state-frame"
+model = "a75c3787-state"
+
+[[encodings]]
+id = "panasonic-ac"
+kind = "pulse-distance"
+frequency_hz = 36700
+bit_order = "lsb-first"
+header = [3542, 1662]
+zero = [436, 490]
+one = [436, 1308]
+footer_mark_us = 436
+
+[[encodings.sections]]
+offset = 0
+length = 8
+trailing_space_us = 10027
+
+[[encodings.sections]]
+offset = 8
+length = 19
+trailing_space_us = 209619
+
+[[state_models]]
+id = "a75c3787-state"
+byte_length = 27
+template_selector = "mode"
+
+[state_models.templates]
+auto = "templates/auto.hex"
+cool = "templates/cool.hex"
+heat = "templates/heat.hex"
+dry = "templates/dry.hex"
+dry-weak = "templates/dry-weak.hex"
+
+[[state_models.fields]]
+parameter = "power"
+byte = 13
+mask = 0x01
+values = { off = 0, on = 1 }
+
+[[state_models.fields]]
+parameter = "temperature"
+byte = 14
+mask = 0x3e
+shift = 1
+transform = "identity"
+
+[[state_models.fields]]
+parameter = "fan"
+byte = 16
+mask = 0xf0
+shift = 4
+values = { auto = 10, quiet = 3, manual-1 = 3, manual-2 = 4, manual-3 = 5, manual-4 = 7 }
+
+[[state_models.fields]]
+parameter = "swing_vertical"
+byte = 16
+mask = 0x0f
+values = { highest = 1, high = 2, lowest = 5, swing = 15 }
+
+[[state_models.fields]]
+parameter = "swing_horizontal"
+byte = 17
+mask = 0x0f
+values = { leftmost = 9, left = 10, swing = 13 }
+
+[[state_models.fields]]
+parameter = "ventilation"
+byte = 17
+mask = 0x20
+shift = 5
+values = { "false" = 0, "true" = 1 }
+
+[[state_models.fields]]
+parameter = "ventilation"
+byte = 17
+mask = 0x80
+shift = 7
+values = { "false" = 0, "true" = 1 }
+
+[[state_models.fields]]
+parameter = "powerful"
+byte = 21
+mask = 0x01
+values = { "false" = 0, "true" = 1 }
+
+[[state_models.fields]]
+parameter = "fan"
+byte = 21
+mask = 0x20
+shift = 5
+values = { auto = 0, quiet = 1, manual-1 = 0, manual-2 = 0, manual-3 = 0, manual-4 = 0 }
+
+[[state_models.fields]]
+parameter = "nanoe"
+byte = 25
+mask = 0x04
+shift = 2
+values = { "false" = 0, "true" = 1 }
+
+[[state_models.fields]]
+parameter = "econavi"
+byte = 25
+mask = 0x80
+shift = 7
+values = { "false" = 0, "true" = 1 }
+
+[[state_models.checksums]]
+kind = "sum8"
+start = 8
+end_exclusive = 26
+output = 26
+
+[[constraints]]
+kind = "allowed-when"
+parameter = "powerful"
+value = true
+when_parameter = "mode"
+when_values = ["cool", "heat"]
+message = "パワフルはA75C3787の冷房・暖房時だけ使用できます"
+
+[[constraints]]
+kind = "implies"
+if_parameter = "powerful"
+if_value = true
+then_parameter = "econavi"
+then_value = false
+message = "A75C3787ではパワフルON時にエコナビがOFFになります"

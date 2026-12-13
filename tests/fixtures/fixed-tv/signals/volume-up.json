@@ -1,0 +1,10 @@
+{
+  "format": "bto-ir-timings",
+  "version": 1,
+  "frequency_hz": 38000,
+  "pulses_us": [
+    [100, 200],
+    [300, 400],
+    [500, 600]
+  ]
+}
