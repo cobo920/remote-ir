@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 194" width="620" height="194" role="img" aria-labelledby="title description" font-family="system-ui, sans-serif" text-anchor="middle">
+  <title id="title">信号の生成と送信</title>
+  <desc id="description">機器なしで冷房26℃の設定から波形を作れます。機器に送信するときは、bto-ir と ADIR01P を使います。</desc>
+  <g transform="translate(0 0)" color="#006660">
+    <rect width="620" height="94" rx="13" fill="#ebf8f4"/>
+    <rect x="13" y="27" width="67" height="40" rx="9" fill="#006660"/>
+    <text x="46.5" y="54" font-size="20" font-weight="700" fill="white">生成</text>
+    <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g transform="translate(151 34)"><path d="M0-20v40M-17.32-10l34.64 20M-17.32 10l34.64-20"/><path d="M-6 -16l6 6 6-6" transform="rotate(0)"/><path d="M-6 -16l6 6 6-6" transform="rotate(60)"/><path d="M-6 -16l6 6 6-6" transform="rotate(120)"/><path d="M-6 -16l6 6 6-6" transform="rotate(180)"/><path d="M-6 -16l6 6 6-6" transform="rotate(240)"/><path d="M-6 -16l6 6 6-6" transform="rotate(300)"/></g>
+      <g transform="translate(333 34)"><rect x="-24" y="-18" width="48" height="36" rx="5" fill="white"/><path d="M-23-9h46M-17-13.5h1m5 0h1M-13-2l6 6-6 6M-1 10h13"/></g>
+      <g transform="translate(533 34)"><path d="M-27 12h6v-24h11v24h9v-24h6v24h9v-24h10v24h5"/></g>
+      <path d="M216 37h48m-10-9 10 9-10 9"/>
+      <path d="M407 37h48m-10-9 10 9-10 9"/>
+    </g>
+    <g fill="#162c42" font-size="19" font-weight="600">
+      <text x="151" y="79">冷房 26℃</text>
+      <text x="333" y="79">remote-ir</text>
+      <text x="533" y="79">波形の JSON</text>
+    </g>
+  </g>
+  <g transform="translate(0 100)" color="#284b96">
+    <rect width="620" height="94" rx="13" fill="#eff4ff"/>
+    <rect x="13" y="27" width="67" height="40" rx="9" fill="#284b96"/>
+    <text x="46.5" y="54" font-size="20" font-weight="700" fill="white">送信</text>
+    <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g transform="translate(151 34)"><path d="M-27 12h6v-24h11v24h9v-24h6v24h9v-24h10v24h5"/></g>
+      <g transform="translate(333 34)"><rect x="-27" y="-17" width="43" height="29" rx="4" fill="white"/><path d="M-31 13h51l-4 5h-43z" fill="white"/><path d="M-20 0h5l3-7 5 13 4-9 2 3H5"/><rect x="12" y="-1" width="13" height="9" rx="2" fill="white"/><path d="M25 2h5v3h-5M24 -9q4 1 5 5M25 -15q8 1 11 10"/></g>
+      <g transform="translate(533 34)"><rect x="-25" y="-17" width="50" height="27" rx="5" fill="white"/><path d="M-23 1h46M-18 6h36M13 -9h5M-11 14l-4 6m15-6v6m11-6 4 6"/></g>
+      <path d="M216 37h48m-10-9 10 9-10 9"/>
+      <path d="M407 37h48m-10-9 10 9-10 9"/>
+    </g>
+    <g fill="#162c42" font-size="19" font-weight="600">
+      <text x="151" y="79">波形の JSON</text>
+      <text x="333" y="79">bto-ir + ADIR01P</text>
+      <text x="533" y="79">エアコン</text>
+    </g>
+  </g>
+</svg>
